@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Warrior — Luyện Dịch 300 Bài Khoá Tiếng Anh</title>
+  <style>
+    :root {
+      --primary: #b91c1c;      /* Đỏ đô đặc trưng của English Warrior */
+      --primary-light: #fef2f2;
+      --primary-hover: #991b1b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; color: var(--text); }
+    .brand p { font-size: 12px; color: var(--muted); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stat-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; padding: 10px 18px; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-success { background: var(--success); color: #fff; padding: 10px 18px; }
+    .btn-success:hover { background: #166534; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    /* Layout */
+    .app-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      flex: 1;
+    }
+    @media (max-width: 900px) {
+      .app-container { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 110px);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) {
+      .sidebar { position: static; max-height: 360px; }
+    }
+    .sidebar-header { padding: 16px; border-bottom: 1px solid var(--border); }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .part-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .part-tab {
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 6px 4px;
+      font-size: 12px;
+      justify-content: center;
+      border-radius: 6px;
+    }
+    .part-tab.active { background: var(--primary); color: #fff; }
+
+    .lesson-list { overflow-y: auto; padding: 8px; flex: 1; }
+    .lesson-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      border: 1px solid transparent;
+    }
+    .lesson-item:hover { background: #f8fafc; }
+    .lesson-item.active {
+      background: var(--primary-light);
+      border-color: #fecaca;
+    }
+    .lesson-meta { display: flex; flex-direction: column; }
+    .lesson-num { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; }
+    .lesson-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .status-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; flex-shrink: 0;
+      background: #f1f5f9; color: var(--muted);
+    }
+    .status-dot.done { background: var(--success-bg); color: var(--success); font-weight: bold; }
+
+    /* Main Workspace */
+    .workspace { display: flex; flex-direction: column; gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge-part {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .lesson-header h2 { font-size: 24px; color: var(--text); }
+    .grammar-focus { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* Vietnamese Source Box */
+    .source-box {
+      background: #fffdf9;
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Vocabulary Hints (Active Recall) */
+    .hints-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .hint-chip {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .hint-chip:hover { border-color: var(--primary); }
+    .hint-vi { font-size: 13px; font-weight: 600; color: var(--text); }
+    .hint-en {
+      font-size: 13px;
+      color: var(--primary);
+      font-style: italic;
+      margin-top: 2px;
+      filter: blur(5px);
+      transition: filter 0.2s;
+    }
+    .hint-chip.revealed .hint-en,
+    .hints-grid.reveal-all .hint-en {
+      filter: blur(0);
+    }
+
+    /* Translation Area */
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    textarea:focus { border-color: var(--primary); }
+
+    .editor-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .word-count { font-size: 13px; color: var(--muted); }
+
+    /* Answer & Comparison Section */
+    .answer-panel {
+      display: none;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--border);
+      animation: fadeIn 0.25s ease;
+    }
+    .answer-panel.show { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+
+    .compare-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .compare-box.model { background: var(--success-bg); border-color: #bbf7d0; }
+    .compare-box h4 { font-size: 13px; text-transform: uppercase; margin-bottom: 8px; color: var(--muted); }
+    .compare-box.model h4 { color: var(--success); }
+    .compare-text { font-size: 15.5px; line-height: 1.7; }
+
+    .diff-match { color: #166534; }
+    .diff-miss { background: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; text-decoration: underline wavy #ef4444; }
+    .diff-extra { background: #fef3c7; color: #92400e; padding: 1px 4px; border-radius: 4px; }
+
+    /* Audio / Shadowing Bar */
+    .audio-bar {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .audio-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .audio-bar select {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .btn-audio { background: #ef4444; color: #fff; padding: 8px 14px; }
+    .btn-audio:hover { background: #dc2626; }
+    .btn-audio-sec { background: #334155; color: #fff; padding: 8px 12px; }
+    .btn-audio-sec:hover { background: #475569; }
+
+    .expert-note {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 620px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 14px;
+    }
+
+    /* Flashcard */
+    .flashcard {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      background: #f8fafc;
+      margin: 16px 0;
+      min-height: 160px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .flashcard h3 { font-size: 24px; color: var(--primary); margin-bottom: 8px; }
+    .flashcard p { font-size: 16px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">ENGLISH WARRIOR</span>
+    <div>
+      <h1>Luyện Dịch 300 Bài Khoá Theo Chủ Đề</h1>
+      <p>Phương pháp 5 bước: Dịch chủ động • Lật từ gợi ý • So lỗi • Đọc to Shadowing</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span class="stat-pill" id="progressStat">Đã hoàn thành: 0 / 6 bài</span>
+    <button class="btn-outline btn-sm" onclick="openFlashcards()">🗂️ Ôn Từ Vựng</button>
+    <button class="btn-outline btn-sm" onclick="openGuideModal()">📖 Hướng Dẫn 5 Bước</button>
+    <button class="btn-primary btn-sm" onclick="openImportModal()">➕ Nhập Thêm Bài Từ PDF</button>
+  </div>
+</header>
+
+<div class="app-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <input type="text" class="search-input" id="searchInput" placeholder="Tìm số bài hoặc tiêu đề..." oninput="renderLessonList()" />
+      <div class="part-tabs">
+        <button class="part-tab active" onclick="filterPart('all', this)">Tất cả</button>
+        <button class="part-tab" onclick="filterPart(1, this)">Phần 1</button>
+        <button class="part-tab" onclick="filterPart(2, this)">Phần 2</button>
+        <button class="part-tab" onclick="filterPart(3, this)">Phần 3</button>
+      </div>
+    </div>
+    <div class="lesson-list" id="lessonList"></div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <div class="card">
+      <div class="lesson-header">
+        <div>
+          <span class="badge-part" id="lessonPartBadge">PHẦN 1 • CÂU ĐƠN GIẢN</span>
+          <h2 id="lessonTitle">Bài 1: Lớp Tiếng Anh Buổi Tối</h2>
+          <div class="grammar-focus" id="grammarFocus">Trọng tâm: Hiện tại đơn, There is / There are</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-outline btn-sm" onclick="prevLesson()">← Bài trước</button>
+          <button class="btn-outline btn-sm" onclick="nextLesson()">Bài sau →</button>
+        </div>
+      </div>
+
+      <!-- Step 1: Vietnamese Source -->
+      <div class="section-label">
+        <span>1. Đoạn Tiếng Việt (Đọc kỹ ngữ cảnh & thì trước khi dịch)</span>
+      </div>
+      <div class="source-box" id="viText"></div>
+
+      <!-- Step 2: Hints -->
+      <div class="section-label">
+        <span>2. Từ gợi ý (Nhấn vào từng thẻ khi bí — tránh phụ thuộc)</span>
+        <button class="btn-outline btn-sm" id="toggleAllHintsBtn" onclick="toggleAllHints()">👁️ Hiện/Ẩn tất cả</button>
+      </div>
+      <div class="hints-grid" id="hintsGrid"></div>
+
+      <!-- Step 3: User Translation -->
+      <div class="section-label">
+        <span>3. Bản dịch Tiếng Anh của bạn</span>
+        <span style="font-weight:400; text-transform:none;">Tự động lưu nháp khi gõ</span>
+      </div>
+      <textarea id="userTranslation" placeholder="Viết bản dịch tiếng Anh của bạn vào đây... Đừng dùng Google Dịch nhé!"></textarea>
+      <div class="editor-footer">
+        <span class="word-count" id="wordCount">0 từ</span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-outline" onclick="clearDraft()">🗑️ Xoá viết lại</button>
+          <button class="btn-primary" onclick="checkAnswer()">✅ Kiểm Tra Đáp Án</button>
+        </div>
+      </div>
+
+      <!-- Step 4 & 5: Answer & Shadowing -->
+      <div class="answer-panel" id="answerPanel">
+        <div class="expert-note">
+          💡 <strong>Lưu ý của Chuyên gia (Quy tắc #5):</strong> Đáp án chỉ là bản mẫu. Nếu câu của bạn dùng từ vựng/cấu trúc khác nhưng <strong>đúng nghĩa, đúng ngữ pháp và tự nhiên</strong> thì vẫn tính là đúng! Những từ tô đỏ dưới đây chỉ giúp bạn kiểm tra xem mình có bỏ sót ý hoặc sai chính tả/thì nào không.
+        </div>
+
+        <!-- Shadowing Audio Player -->
+        <div class="audio-bar">
+          <div>
+            <div style="font-weight:700; font-size:14px;">🎧 Luyện Đọc To (Bước 4: Đọc to 2–3 lần cho quen miệng)</div>
+            <div style="font-size:12px; color:#94a3b8;" id="audioStatus">Sẵn sàng phát bản đáp án mẫu</div>
+          </div>
+          <div class="audio-controls">
+            <select id="voiceRate">
+              <option value="0.75">0.75x (Chậm)</option>
+              <option value="0.95" selected>1.0x (Chuẩn)</option>
+              <option value="1.15">1.15x (Nhanh)</option>
+            </select>
+            <button class="btn-audio" onclick="speakAnswer(1)">▶ Nghe 1 lần</button>
+            <button class="btn-audio-sec" onclick="speakAnswer(3)">🔁 Lặp 3 lần</button>
+            <button class="btn-audio-sec" onclick="stopSpeech()">⏹ Dừng</button>
+          </div>
+        </div>
+
+        <!-- Comparison -->
+        <div class="compare-grid">
+          <div class="compare-box">
+            <h4>Bản dịch của bạn (Đối chiếu từ khóa)</h4>
+            <div class="compare-text" id="userDiffOutput"></div>
+          </div>
+          <div class="compare-box model">
+            <h4>Đáp án mẫu (English Warrior)</h4>
+            <div class="compare-text" id="modelAnswerText"></div>
+          </div>
+        </div>
+
+        <!-- Self-correction box -->
+        <div class="section-label">
+          <span>Ghi chú lỗi sai & Viết lại câu chuẩn (Bước 3)</span>
+        </div>
+        <textarea id="mistakeNote" style="min-height:80px; margin-bottom:12px;" placeholder="Ghi lại cấu trúc hay hoặc câu bạn dịch sai để viết lại cho nhớ..."></textarea>
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="btn-success" id="markDoneBtn" onclick="toggleDone()">✓ Đánh Dấu Đã Hoàn Thành Bài Này</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal: Import More Lessons -->
+<div class="modal-backdrop" id="importModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>➕ Thêm Bài Khoá Mới Từ File PDF</h3>
+      <button class="btn-outline btn-sm" onclick="closeModal('importModal')">✕</button>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+      Bạn có thể copy nội dung các bài tiếp theo từ PDF và thêm vào đây. Dữ liệu sẽ được lưu vĩnh viễn trên trình duyệt của bạn.
+    </p>
+    <div class="form-group" style="display:grid; grid-template-columns:1fr 2fr; gap:10px;">
+      <div>
+        <label>Số bài (1–300)</label>
+        <input type="number" id="impId" min="1" max="300" placeholder="VD: 4" />
+      </div>
+      <div>
+        <label>Tiêu đề bài</label>
+        <input type="text" id="impTitle" placeholder="VD: Chiếc Xe Đạp Cũ" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Đoạn Tiếng Việt</label>
+      <textarea id="impVi" style="min-height:80px;" placeholder="Dán đoạn tiếng Việt..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Từ gợi ý (Mỗi cặp 1 dòng theo dạng: tiếng Việt: tiếng Anh)</label>
+      <textarea id="impHints" style="min-height:80px;" placeholder="xe đạp: bicycle&#10;màu xanh lá: green&#10;vẫn chạy tốt: still works well"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Đáp án mẫu (Tiếng Anh)</label>
+      <textarea id="impEn" style="min-height:80px;" placeholder="Dán đoạn đáp án tiếng Anh từ cuối sách..."></textarea>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn-outline" onclick="closeModal('importModal')">Huỷ</button>
+      <button class="btn-primary" onclick="saveImportedLesson()">💾 Lưu Bài Học</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Flashcards -->
+<div class="modal-backdrop" id="flashcardModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🗂️ Ôn Tập Từ Gợi Ý (Flashcards)</h3>
+      <button class="btn-outline btn-sm" onclick="closeModal('flashcardModal')">✕</button>
+    </div>
+    <p style="font-size:13px; color:var(--muted);">Nhấn vào thẻ để lật xem nghĩa tiếng Anh. Hãy tự đặt một câu ví dụ trong đầu trước khi lật!</p>
+    <div class="flashcard" onclick="flipFlashcard()">
+      <h3 id="fcFront">Đang tải...</h3>
+      <p id="fcBack" style="display:none;"></p>
+      <span style="font-size:12px; color:#94a3b8; margin-top:14px;" id="fcHint">(Nhấn để lật thẻ)</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span id="fcCounter" style="font-size:13px; color:var(--muted);">1 / 10</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-outline btn-sm" onclick="prevFlashcard()">← Trước</button>
+        <button class="btn-primary btn-sm" onclick="nextFlashcard()">Thẻ tiếp →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: 5-Step Expert Guide -->
+<div class="modal-backdrop" id="guideModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📖 Phương Pháp Học Chuẩn Chuyên Gia</h3>
+      <button class="btn-outline btn-sm" onclick="closeModal('guideModal')">✕</button>
+    </div>
+    <ol style="padding-left:20px; font-size:14.5px; line-height:1.8;">
+      <li><strong>Mỗi ngày làm 1 bài (Consistency > Intensity):</strong> Đừng dịch ồ ạt. Não bộ cần thời gian ngấm cấu trúc từ dễ đến khó (Bài 1 → 300).</li>
+      <li><strong>Xác định "Thì" trước khi gõ:</strong> Trước khi dịch câu đầu tiên, hãy tự hỏi: <em>"Đoạn này kể thói quen (Hiện tại đơn), việc đang diễn ra (Tiếp diễn), chuyện đã qua (Quá khứ đơn) hay trải nghiệm (Hiện tại hoàn thành)?"</em></li>
+      <li><strong>Không lạm dụng Từ gợi ý:</strong> Hãy tự nghĩ từ tương đương trước. Chỉ bấm mở thẻ từ gợi ý khi bạn thật sự bí.</li>
+      <li><strong>Tự đối chiếu & Viết lại:</strong> Sau khi kiểm tra đáp án, hãy ghi lại 1–2 cụm từ đắt giá vào ô Ghi chú lỗi sai.</li>
+      <li><strong>Bắt buộc Đọc To (Shadowing):</strong> Bấm nút <em>"Lặp 3 lần"</em> và đọc to đuổi theo giọng đọc bản xứ. Đây là bước biến kiến thức đọc-viết thành phản xạ nói tự nhiên!</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+  // Dữ liệu mẫu trích xuất chuẩn xác từ file PDF "English Warrior" của bạn
+  const DEFAULT_LESSONS = [
+    {
+      id: 1,
+      part: 1,
+      title: "Lớp Tiếng Anh Buổi Tối",
+      grammar: "Hiện tại đơn, There is / There are",
+      vi: "Tôi học tiếng Anh vào mỗi tối thứ Ba và thứ Năm. Lớp tôi có mười hai học viên. Thầy giáo của tôi đến từ Úc. Thầy rất vui tính và dạy rất dễ hiểu.",
+      hints: [
+        ["học viên", "students"], ["thầy giáo", "teacher"], ["đến từ", "be from"],
+        ["Úc", "Australia"], ["vui tính", "funny"], ["dễ hiểu", "easy to understand"]
+      ],
+      en: "I study English every Tuesday and Thursday evening. There are twelve students in my class. My teacher is from Australia. He is very funny, and his lessons are easy to understand."
+    },
+    {
+      id: 2,
+      part: 1,
+      title: "Con Mèo Lười",
+      grammar: "Hiện tại đơn (Ngôi thứ 3 số ít)",
+      vi: "Nhà tôi có một con mèo màu cam tên là Bơ. Bơ rất lười. Nó ngủ trên ghế sofa gần như cả ngày. Nó chỉ thức dậy khi đói bụng.",
+      hints: [
+        ["con mèo", "cat"], ["màu cam", "orange"], ["lười", "lazy"],
+        ["gần như cả ngày", "almost all day"], ["thức dậy", "wake up"], ["đói bụng", "hungry"]
+      ],
+      en: "We have an orange cat named Bo. Bo is very lazy. He sleeps on the sofa almost all day. He only wakes up when he is hungry."
+    },
+    {
+      id: 3,
+      part: 1,
+      title: "Ly Cà Phê Buổi Sáng",
+      grammar: "Hiện tại đơn, Phủ định, Can't, While",
+      vi: "Sáng nào tôi cũng uống một ly cà phê đen. Tôi không cho đường vào cà phê. Tôi thường vừa uống cà phê vừa đọc tin tức. Không có cà phê, tôi không thể làm việc.",
+      hints: [
+        ["cà phê đen", "black coffee"], ["đường", "sugar"], ["cho vào", "put in"],
+        ["vừa... vừa", "while"], ["tin tức", "the news"], ["không thể", "can't"]
+      ],
+      en: "I drink a cup of black coffee every morning. I don't put sugar in my coffee. I usually read the news while I drink it. Without coffee, I can't work."
+    },
+    {
+      id: 101,
+      part: 2,
+      title: "Giới Thiệu Bản Thân",
+      grammar: "Hiện tại đơn (đoạn dài hơn), Động từ khuyết thiếu Can",
+      vi: "Xin chào! Tôi tên là Minh. Tôi hai mươi lăm tuổi và sống ở Thành phố Hồ Chí Minh. Tôi là nhân viên văn phòng. Tôi làm việc từ thứ Hai đến thứ Sáu. Lúc rảnh, tôi thích đọc sách và nghe nhạc. Tôi biết nấu ăn nhưng không biết lái xe hơi. Tôi muốn học tiếng Anh vì tôi muốn đi du lịch khắp thế giới.",
+      hints: [
+        ["tên là", "my name is"], ["sống ở", "live in"], ["lúc rảnh", "in my free time"],
+        ["nghe nhạc", "listen to music"], ["biết nấu ăn", "can cook"], ["lái xe hơi", "drive a car"]
+      ],
+      en: "Hello! My name is Minh. I am twenty-five years old, and I live in Ho Chi Minh City. I am an office worker. I work from Monday to Friday. In my free time, I like reading books and listening to music. I can cook, but I can't drive a car. I want to learn English because I want to travel around the world."
+    },
+    {
+      id: 201,
+      part: 3,
+      title: "Chuyến Đi Nha Trang",
+      grammar: "Kể chuyện Quá khứ đơn, So sánh nhất + Hiện tại hoàn thành",
+      vi: "Mùa hè năm ngoái, gia đình tôi đi Nha Trang bốn ngày. Chúng tôi đi tàu hỏa từ Thành phố Hồ Chí Minh, chuyến đi dài nhưng rất vui. Khách sạn của chúng tôi ở rất gần biển nên sáng nào cả nhà cũng đi bơi. Ngày thứ hai, chúng tôi đi thuyền ra mấy hòn đảo nhỏ. Nước trong đến mức có thể nhìn thấy cá. Buổi tối, chúng tôi ăn hải sản ở chợ đêm. Đó là kỳ nghỉ tuyệt nhất mà tôi từng có, và năm sau tôi muốn quay lại.",
+      hints: [
+        ["mùa hè năm ngoái", "last summer"], ["đi tàu hỏa", "take the train"], ["chuyến đi", "trip"],
+        ["khách sạn", "hotel"], ["gần biển", "close to the beach"], ["đi bơi", "go swimming"],
+        ["đi thuyền", "take a boat"], ["hòn đảo", "islands"], ["nước trong", "the water was clear"],
+        ["hải sản", "seafood"], ["chợ đêm", "night market"], ["kỳ nghỉ", "holiday"]
+      ],
+      en: "Last summer, my family went to Nha Trang for four days. We took the train from Ho Chi Minh City, and the trip was long but fun. Our hotel was very close to the beach, so we went swimming every morning. On the second day, we took a boat to some small islands. The water was so clear that we could see the fish. In the evening, we ate seafood at a night market. It was the best holiday I have ever had, and I want to go back next year."
+    },
+    {
+      id: 300,
+      part: 3,
+      title: "Chặng Đường Ba Trăm Bài",
+      grammar: "Câu điều kiện, Hiện tại hoàn thành, Mệnh đề danh ngữ",
+      vi: "Nếu bạn đang đọc những dòng này, xin chúc mừng, bạn đã đi đến bài cuối cùng của cuốn sách. Có lẽ ở những bài đầu tiên, bạn đã phải dừng lại ở từng câu, đọc đi đọc lại phần từ gợi ý và mắc rất nhiều lỗi ngữ pháp. Nhưng hãy thử mở lại Bài 1 và dịch lại nó ngay bây giờ. Tôi tin rằng bạn sẽ ngạc nhiên vì mình đã tiến bộ đến mức nào. Học ngoại ngữ không có đường tắt. Không có ứng dụng hay khóa học nào có thể luyện tập thay bạn mỗi ngày. Điều làm nên sự khác biệt chính là sự kiên trì của bạn. Đừng dừng lại ở đây. Hãy tìm những bài báo, câu chuyện hay video mà bạn yêu thích, và tiếp tục dịch mỗi ngày một chút.",
+      hints: [
+        ["chúc mừng", "congratulations"], ["dừng lại", "stop"], ["mắc lỗi", "make mistakes"],
+        ["ngữ pháp", "grammar"], ["mở lại", "go back to"], ["ngạc nhiên", "be surprised"],
+        ["tiến bộ", "improve"], ["đường tắt", "shortcut"], ["khóa học", "course"],
+        ["thay bạn", "for you"], ["sự khác biệt", "the difference"], ["sự kiên trì", "persistence"]
+      ],
+      en: "If you are reading these lines, congratulations! You have reached the last lesson of this book. In the first lessons, you probably had to stop at every sentence, read the suggested words again and again and make lots of grammar mistakes. But try going back to Lesson 1 and translating it again right now. I believe you will be surprised at how much you have improved. There is no shortcut to learning a foreign language. No app or course can practice every day for you. What makes the difference is your persistence. Don't stop here. Find articles, stories or videos that you love, and keep translating a little every day."
+    }
+  ];
+
+  // State Management
+  let lessons = JSON.parse(localStorage.getItem("ew_custom_lessons")) || DEFAULT_LESSONS;
+  let userState = JSON.parse(localStorage.getItem("ew_user_state")) || {
+    drafts: {},
+    notes: {},
+    done: []
+  };
+  let currentLessonId = lessons[0].id;
+  let currentFilterPart = "all";
+  let speechQueue = 0;
+
+  // Init
+  function init() {
+    lessons.sort((a, b) => a.id - b.id);
+    renderLessonList();
+    loadLesson(currentLessonId);
+    updateStats();
+  }
+
+  function saveState() {
+    localStorage.setItem("ew_user_state", JSON.stringify(userState));
+    updateStats();
+  }
+
+  function updateStats() {
+    const doneCount = userState.done.filter(id => lessons.some(l => l.id === id)).length;
+    document.getElementById("progressStat").textContent = `Đã hoàn thành: ${doneCount} / ${lessons.length} bài`;
+  }
+
+  function filterPart(part, btn) {
+    currentFilterPart = part;
+    document.querySelectorAll(".part-tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderLessonList();
+  }
+
+  function renderLessonList() {
+    const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    const listEl = document.getElementById("lessonList");
+    listEl.innerHTML = "";
+
+    const filtered = lessons.filter(l => {
+      const matchPart = currentFilterPart === "all" || l.part === currentFilterPart;
+      const matchSearch = !q || l.title.toLowerCase().includes(q) || (`bài ${l.id}`).includes(q) || String(l.id) === q;
+      return matchPart && matchSearch;
+    });
+
+    filtered.forEach(l => {
+      const isDone = userState.done.includes(l.id);
+      const item = document.createElement("div");
+      item.className = `lesson-item ${l.id === currentLessonId ? "active" : ""}`;
+      item.onclick = () => loadLesson(l.id);
+      item.innerHTML = `
+        <div class="lesson-meta">
+          <span class="lesson-num">Phần ${l.part} • Bài ${l.id}</span>
+          <span class="lesson-title">${l.title}</span>
+        </div>
+        <span class="status-dot ${isDone ? "done" : ""}">${isDone ? "✓" : "•"}</span>
+      `;
+      listEl.appendChild(item);
+    });
+  }
+
+  function loadLesson(id) {
+    stopSpeech();
+    currentLessonId = id;
+    const lesson = lessons.find(l => l.id === id) || lessons[0];
+
+    const partNames = {
+      1: "PHẦN 1 (BÀI 1–100) • CÂU ĐƠN GIẢN",
+      2: "PHẦN 2 (BÀI 101–200) • ĐOẠN VỪA",
+      3: "PHẦN 3 (BÀI 201–300) • BÀI DÀI & QUAN ĐIỂM"
+    };
+
+    document.getElementById("lessonPartBadge").textContent = partNames[lesson.part] || `PHẦN ${lesson.part}`;
+    document.getElementById("lessonTitle").textContent = `Bài ${lesson.id}: ${lesson.title}`;
+    document.getElementById("grammarFocus").textContent = `Trọng tâm: ${lesson.grammar || "Luyện dịch tổng hợp"}`;
+    document.getElementById("viText").textContent = lesson.vi;
+
+    // Render hints
+    const hintsGrid = document.getElementById("hintsGrid");
+    hintsGrid.classList.remove("reveal-all");
+    hintsGrid.innerHTML = "";
+    lesson.hints.forEach(([vi, en]) => {
+      const chip = document.createElement("div");
+      chip.className = "hint-chip";
+      chip.title = "Nhấn để xem nghĩa tiếng Anh";
+      chip.onclick = () => chip.classList.toggle("revealed");
+      chip.innerHTML = `<div class="hint-vi">${vi}</div><div class="hint-en">${en}</div>`;
+      hintsGrid.appendChild(chip);
+    });
+
+    // Draft & notes
+    const textarea = document.getElementById("userTranslation");
+    textarea.value = userState.drafts[id] || "";
+    updateWordCount();
+
+    document.getElementById("mistakeNote").value = userState.notes[id] || "";
+    document.getElementById("answerPanel").classList.remove("show");
+    updateDoneBtn();
+    renderLessonList();
+  }
+
+  // Auto-save draft & notes
+  document.getElementById("userTranslation").addEventListener("input", (e) => {
+    userState.drafts[currentLessonId] = e.target.value;
+    saveState();
+    updateWordCount();
+  });
+
+  document.getElementById("mistakeNote").addEventListener("input", (e) => {
+    userState.notes[currentLessonId] = e.target.value;
+    saveState();
+  });
+
+  function updateWordCount() {
+    const text = document.getElementById("userTranslation").value.trim();
+    const count = text ? text.split(/\s+/).length : 0;
+    document.getElementById("wordCount").textContent = `${count} từ`;
+  }
+
+  function clearDraft() {
+    if (confirm("Xoá bản nháp bài này để viết lại từ đầu?")) {
+      document.getElementById("userTranslation").value = "";
+      userState.drafts[currentLessonId] = "";
+      saveState();
+      updateWordCount();
+      document.getElementById("answerPanel").classList.remove("show");
+    }
+  }
+
+  function toggleAllHints() {
+    document.getElementById("hintsGrid").classList.toggle("reveal-all");
+  }
+
+  // Check Answer + Simple Word Comparison
+  function checkAnswer() {
+    const userText = document.getElementById("userTranslation").value.trim();
+    if (!userText) {
+      alert("Hãy tự viết bản dịch của bạn trước khi mở đáp án nhé! (Quy tắc #2 & #3)");
+      document.getElementById("userTranslation").focus();
+      return;
+    }
+
+    const lesson = lessons.find(l => l.id === currentLessonId);
+    document.getElementById("modelAnswerText").textContent = lesson.en;
+
+    // Highlight words against model answer vocabulary
+    const normalize = s => s.toLowerCase().replace(/[.,!?;:"'()]/g, "");
+    const modelWords = new Set(normalize(lesson.en).split(/\s+/));
+
+    const userHtml = userText.split(/(\s+)/).map(token => {
+      if (/^\s+$/.test(token)) return token;
+      const clean = normalize(token);
+      if (!clean) return token;
+      return modelWords.has(clean)
+        ? `<span class="diff-match">${escapeHtml(token)}</span>`
+        : `<span class="diff-extra" title="Từ khác với đáp án mẫu (hãy kiểm tra ngữ pháp)">${escapeHtml(token)}</span>`;
+    }).join("");
+
+    document.getElementById("userDiffOutput").innerHTML = userHtml;
+    document.getElementById("answerPanel").classList.add("show");
+    document.getElementById("answerPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function toggleDone() {
+    const idx = userState.done.indexOf(currentLessonId);
+    if (idx === -1) userState.done.push(currentLessonId);
+    else userState.done.splice(idx, 1);
+    saveState();
+    updateDoneBtn();
+    renderLessonList();
+  }
+
+  function updateDoneBtn() {
+    const isDone = userState.done.includes(currentLessonId);
+    const btn = document.getElementById("markDoneBtn");
+    btn.textContent = isDone ? "✓ Đã Hoàn Thành (Nhấn để bỏ chọn)" : "✓ Đánh Dấu Đã Hoàn Thành Bài Này";
+    btn.className = isDone ? "btn-outline" : "btn-success";
+  }
+
+  function prevLesson() {
+    const idx = lessons.findIndex(l => l.id === currentLessonId);
+    if (idx > 0) loadLesson(lessons[idx - 1].id);
+  }
+  function nextLesson() {
+    const idx = lessons.findIndex(l => l.id === currentLessonId);
+    if (idx < lessons.length - 1) loadLesson(lessons[idx + 1].id);
+  }
+
+  // Web Speech API (Shadowing)
+  function speakAnswer(times) {
+    if (!("speechSynthesis" in window)) {
+      alert("Trình duyệt của bạn không hỗ trợ đọc giọng nói tự động.");
+      return;
+    }
+    stopSpeech();
+    const lesson = lessons.find(l => l.id === currentLessonId);
+    const rate = parseFloat(document.getElementById("voiceRate").value);
+    speechQueue = times;
+
+    function playNext() {
+      if (speechQueue <= 0) {
+        document.getElementById("audioStatus").textContent = "Đã hoàn thành lượt đọc!";
+        return;
+      }
+      const currentRound = times - speechQueue + 1;
+      document.getElementById("audioStatus").textContent = `Đang phát lượt ${currentRound}/${times} — Hãy đọc to theo nhé!`;
+      const utter = new SpeechSynthesisUtterance(lesson.en);
+      utter.lang = "en-US";
+      utter.rate = rate;
+      utter.onend = () => {
+        speechQueue--;
+        if (speechQueue > 0) setTimeout(playNext, 700);
+        else document.getElementById("audioStatus").textContent = "Đã hoàn thành! Bạn thấy tự tin hơn chưa?";
+      };
+      window.speechSynthesis.speak(utter);
+    }
+    playNext();
+  }
+
+  function stopSpeech() {
+    speechQueue = 0;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    document.getElementById("audioStatus").textContent = "Sẵn sàng phát bản đáp án mẫu";
+  }
+
+  // Import Lesson Modal
+  function openImportModal() { document.getElementById("importModal").classList.add("open"); }
+  function openGuideModal() { document.getElementById("guideModal").classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  function saveImportedLesson() {
+    const id = parseInt(document.getElementById("impId").value);
+    const title = document.getElementById("impTitle").value.trim();
+    const vi = document.getElementById("impVi").value.trim();
+    const en = document.getElementById("impEn").value.trim();
+    const hintsRaw = document.getElementById("impHints").value.trim();
+
+    if (!id || !title || !vi || !en) {
+      alert("Vui lòng điền đủ Số bài, Tiêu đề, Đoạn tiếng Việt và Đáp án tiếng Anh.");
+      return;
+    }
+
+    const part = id <= 100 ? 1 : (id <= 200 ? 2 : 3);
+    const hints = hintsRaw.split("\n").map(line => {
+      const parts = line.split(":");
+      return parts.length >= 2 ? [parts[0].trim(), parts.slice(1).join(":").trim()] : null;
+    }).filter(Boolean);
+
+    const existingIdx = lessons.findIndex(l => l.id === id);
+    const newLesson = { id, part, title, grammar: "Bài khoá nhập từ PDF", vi, hints, en };
+    if (existingIdx >= 0) lessons[existingIdx] = newLesson;
+    else lessons.push(newLesson);
+
+    lessons.sort((a, b) => a.id - b.id);
+    localStorage.setItem("ew_custom_lessons", JSON.stringify(lessons));
+
+    closeModal("importModal");
+    loadLesson(id);
+    updateStats();
+    alert(`Đã lưu Bài ${id}: ${title} thành công!`);
+  }
+
+  // Flashcards
+  let flashcardDeck = [];
+  let fcIndex = 0;
+  let fcFlipped = false;
+
+  function openFlashcards() {
+    flashcardDeck = lessons.flatMap(l => l.hints.map(([vi, en]) => ({ vi, en, lesson: l.id })));
+    if (!flashcardDeck.length) return;
+    fcIndex = 0;
+    renderFlashcard();
+    document.getElementById("flashcardModal").classList.add("open");
+  }
+
+  function renderFlashcard() {
+    const card = flashcardDeck[fcIndex];
+    fcFlipped = false;
+    document.getElementById("fcFront").textContent = card.vi;
+    document.getElementById("fcBack").textContent = card.en;
+    document.getElementById("fcBack").style.display = "none";
+    document.getElementById("fcHint").textContent = `(Bài ${card.lesson} — Nhấn để lật xem tiếng Anh)`;
+    document.getElementById("fcCounter").textContent = `${fcIndex + 1} / ${flashcardDeck.length}`;
+  }
+
+  function flipFlashcard() {
+    fcFlipped = !fcFlipped;
+    document.getElementById("fcBack").style.display = fcFlipped ? "block" : "none";
+  }
+
+  function nextFlashcard() {
+    fcIndex = (fcIndex + 1) % flashcardDeck.length;
+    renderFlashcard();
+  }
+
+  function prevFlashcard() {
+    fcIndex = (fcIndex - 1 + flashcardDeck.length) % flashcardDeck.length;
+    renderFlashcard();
+  }
+
+  init();
+</script>
+</body>
+</html>
